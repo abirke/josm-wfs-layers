@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: josm-wfs-layers contributors
+
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+
+<imagery xmlns="http://josm.openstreetmap.de/maps-1.0">
+  <!-- Not a WFS: skipped -->
+  <entry>
+    <name>Some imagery</name>
+    <id>some-imagery</id>
+    <type>wms</type>
+    <url><![CDATA[https://example.org/wms?SERVICE=WMS&REQUEST=GetMap&LAYERS=x]]></url>
+    <bounds min-lat="50.0" min-lon="6.0" max-lat="52.0" max-lon="9.0"/>
+  </entry>
+  <entry>
+    <name lang="de">NRW Gebäude</name>
+    <name>NRW buildings</name>
+    <id>de-nw-buildings</id>
+    <type>wfs</type>
+    <url><![CDATA[https://www.wfs.nrw.de/geobasis/wfs_nw_alkis_vereinfacht?SERVICE=WFS&REQUEST=GetCapabilities]]></url>
+    <default-layers>
+      <layer name="ave:GebaeudeBauwerk"/>
+    </default-layers>
+    <projections>
+      <code>EPSG:4258</code>
+      <code>EPSG:4326</code>
+    </projections>
+    <bounds min-lat="50.0" min-lon="6.0" max-lat="52.0" max-lon="9.0">
+      <!-- A triangle over the south-west half of the box -->
+      <shape>
+        <point lat="50.0" lon="6.0"/>
+        <point lat="52.0" lon="6.0"/>
+        <point lat="50.0" lon="9.0"/>
+      </shape>
+    </bounds>
+    <attribution-text mandatory="true">© Geobasis NRW</attribution-text>
+    <mirror>
+      <type>wms</type>
+      <url><![CDATA[https://mirror.example.org/wms]]></url>
+    </mirror>
+  </entry>
+  <!-- Two feature types, no projection or bounds -->
+  <entry>
+    <name lang="de">Nur deutscher Name</name>
+    <type>wfs</type>
+    <url>https://example.org/wfs</url>
+    <default-layers>
+      <layer name="x:Buildings"/>
+      <layer name="x:Roads"/>
+    </default-layers>
+  </entry>
+  <!-- WFS without a feature type: skipped -->
+  <entry>
+    <name>Incomplete</name>
+    <type>wfs</type>
+    <url>https://example.org/incomplete</url>
+  </entry>
+</imagery>

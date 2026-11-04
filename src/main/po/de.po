@@ -1,0 +1,136 @@
+# SPDX-FileCopyrightText: josm-wfs-layers contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# German translations for josm-plugin_wfslayers package.
+# This file is distributed under the same license as the josm-plugin_wfslayers package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: josm-plugin_wfslayers 234076c-SNAPSHOT\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-04 18:55+0100\n"
+"PO-Revision-Date: 2026-11-04 18:55+0100\n"
+"Language-Team: none\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Add WFS layer"
+msgstr "WFS-Ebene hinzufügen"
+
+msgid "Add WFS layer..."
+msgstr "WFS-Ebene hinzufügen..."
+
+msgid "Add WFS source (1/2): server"
+msgstr "WFS-Quelle hinzufügen (1/2): Server"
+
+msgid "Add WFS source (2/2): feature type"
+msgstr "WFS-Quelle hinzufügen (2/2): Objektart"
+
+msgid "Add a read-only WFS layer for ''{0}''"
+msgstr "Schreibgeschützte WFS-Ebene für ''{0}'' hinzufügen"
+
+msgid ""
+"Add a reference layer from a WFS source, which loads the visible area as the "
+"map is moved"
+msgstr "Referenzebene aus einer WFS-Quelle hinzufügen, die beim Verschieben der Karte den sichtbaren Bereich nachlädt"
+
+msgid "Add new source..."
+msgstr "Neue Quelle hinzufügen..."
+
+msgid "Auto-load when panning"
+msgstr "Beim Verschieben automatisch laden"
+
+msgid "CRS (axis order only verified for EPSG:4326/4258):"
+msgstr "Koordinatenreferenzsystem (Achsenreihenfolge nur für EPSG:4326/4258 geprüft):"
+
+msgid "Choose a WFS source"
+msgstr "WFS-Quelle auswählen"
+
+msgid ""
+"Click (or drag from) a way in a WFS layer, then click (or release on) an OSM "
+"way to reshape it onto that geometry"
+msgstr "Einen Weg in einer WFS-Ebene anklicken (oder von dort ziehen), dann einen OSM-Weg anklicken (oder dort loslassen), um ihn an diese Geometrie anzupassen"
+
+msgid "Click (or drag from) a way in a locked/read-only reference layer"
+msgstr "Einen Weg in einer gesperrten/schreibgeschützten Referenzebene anklicken (oder von dort ziehen)"
+
+msgid ""
+"Could not fetch feature types from the server. Enter the feature type name "
+"manually:"
+msgstr "Die Objektarten konnten nicht vom Server abgerufen werden. Bitte den Namen der Objektart von Hand eingeben:"
+
+msgid "Could not load WFS data into ''{0}'': {1}"
+msgstr "WFS-Daten konnten nicht in ''{0}'' geladen werden: {1}"
+
+msgid "Downloading WFS data..."
+msgstr "WFS-Daten werden heruntergeladen..."
+
+msgid "Feature type:"
+msgstr "Objektart:"
+
+msgid "GML file"
+msgstr "GML-Datei"
+
+msgid ""
+"Load reference data for the visible area whenever the map is moved (from "
+"zoom level {0})"
+msgstr "Referenzdaten für den sichtbaren Bereich laden, sobald die Karte verschoben wird (ab Zoomstufe {0})"
+
+msgid "Mode: {0}"
+msgstr "Modus: {0}"
+
+msgid "Name:"
+msgstr "Name:"
+
+msgid "No editable OSM way found here - click closer to one"
+msgstr "Hier wurde kein bearbeitbarer OSM-Weg gefunden – bitte näher an einem klicken"
+
+msgid "No reference way found here - click closer to one"
+msgstr "Hier wurde kein Referenzweg gefunden – bitte näher an einem klicken"
+
+msgid "Now click the OSM way to reshape onto it (Esc to cancel)"
+msgstr "Jetzt den OSM-Weg anklicken, der daran angepasst werden soll (Esc bricht ab)"
+
+msgid "Release on the OSM way to reshape onto it (Esc to cancel)"
+msgstr "Über dem OSM-Weg loslassen, der daran angepasst werden soll (Esc bricht ab)"
+
+msgid "Reshape the selected way onto the selected reference way''s geometry"
+msgstr "Den ausgewählten Weg an die Geometrie des ausgewählten Referenzwegs anpassen"
+
+msgid ""
+"Select exactly one way in the active (editable) layer, and exactly one way "
+"in a locked reference layer, then try again."
+msgstr "Bitte genau einen Weg in der aktiven (bearbeitbaren) Ebene und genau einen Weg in einer gesperrten Referenzebene auswählen und es erneut versuchen."
+
+msgid "Snap to reference"
+msgstr "An Referenz anpassen"
+
+msgid "WFS base URL (without query string):"
+msgstr "WFS-Basis-URL (ohne Abfrageparameter):"
+
+msgid "WFS layer"
+msgstr "WFS-Ebene"
+
+msgid "WFS layers"
+msgstr "WFS-Ebenen"
+
+msgid "Zoom in further to load more data into ''{0}''"
+msgstr "Weiter hineinzoomen, um mehr Daten in ''{0}'' zu laden"
+
+msgid "{0} (WFS)"
+msgstr "{0} (WFS)"
+
+#. Plugin description for josm-wfs-layers
+msgid ""
+"Add read-only WFS layers (e.g. building footprints) and snap existing OSM "
+"ways onto their shapes"
+msgstr "Schreibgeschützte WFS-Ebenen (z. B. Gebäudeumrisse) hinzufügen und bestehende OSM-Wege an deren Formen anpassen"
+
+#. Translator credits (translators who want to be credited for their contributions can add their names here as the translation)
+msgid "translator-credits"
+msgstr ""

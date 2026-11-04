@@ -1,0 +1,70 @@
+/*
+ * SPDX-FileCopyrightText: josm-wfs-layers contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/*
+Reference styling for primitives imported from an external WFS via GmlReader
+(see org.openstreetmap.josm.plugins.wfslayers.io.GmlReader). Renders them
+clearly differently from real OSM data, regardless of which layer they are
+in, so a WFS layer is never mistaken for editable OSM data on
+screen.
+
+Primitives produced by GmlReader are recognized by the "gml:id" tag, which
+is not a real OSM key.
+
+Fill color/opacity are deliberately a strong, complementary contrast to core's
+default building fill (elemstyles.mapcss: fill-color: building#cb9999, a dusty
+pink at ~20% alpha) rather than a subtle overlay: a real-OSM-building and a
+reference building drawn over each other blend into a muddy, muted tone where
+they agree, while any sliver that's only covered by one of them stays a vivid,
+saturated color - a cheap "x-ray diff" effect using only ordinary alpha
+compositing (JOSM's renderer has no blend/difference mode to do this exactly,
+this is the closest approximation reachable from MapCSS alone).
+*/
+
+meta {
+    title: "WFS layers";
+}
+
+way[gml:id] {
+    fill-color: none;
+    color: #00b3b3;
+    width: 2;
+    dashes: 6,4;
+    z-index: 10;
+}
+
+way[gml:id][area?] {
+    fill-color: #00b3b3;
+    fill-opacity: 0.45;
+}
+
+/*
+ * Keep vertices small and understated, but NOT invisible: JOSM's node-highlight
+ * (used to indicate a hover/selection target) is drawn as an overlay on top of
+ * the node's own symbol, so a vertex with no symbol at all cannot be highlighted
+ * either. See NodeElement.paintPrimitive / StyledMapRenderer.
+ */
+way[gml:id] > node,
+node[gml:id] {
+    symbol-shape: circle;
+    symbol-size: 4;
+    symbol-fill-color: #00b3b3;
+    symbol-fill-opacity: 0.6;
+    symbol-stroke-color: #00b3b3;
+}
+
+relation[gml:id][type=multipolygon] way {
+    fill-color: none;
+    color: #00b3b3;
+    width: 2;
+    dashes: 6,4;
+    z-index: 10;
+}
+
+relation[gml:id][type=multipolygon] {
+    fill-color: #00b3b3;
+    fill-opacity: 0.45;
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: josm-wfs-layers contributors
+
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+
+<!--
+  WFS sources for the wfslayers JOSM plugin, in the format of JOSM's imagery
+  index (https://josm.openstreetmap.de/maps). See the README's "WFS sources in the Imagery menu".
+  To use it, add this file's URL (or local path) to the imagery.layers.sites list in JOSM's
+  Advanced Preferences, next to the default entry.
+-->
+<imagery xmlns="http://josm.openstreetmap.de/maps-1.0">
+  <entry>
+    <name>NRW ALKIS Gebäude</name>
+    <id>de-nw-alkis-gebaeude</id>
+    <type>wfs</type>
+    <url><![CDATA[https://www.wfs.nrw.de/geobasis/wfs_nw_alkis_vereinfacht]]></url>
+    <default-layers>
+      <layer name="ave:GebaeudeBauwerk"/>
+    </default-layers>
+    <projections>
+      <code>EPSG:4326</code>
+    </projections>
+    <!-- WGS84BoundingBox of ave:GebaeudeBauwerk from the service's GetCapabilities; no outline yet -->
+    <bounds min-lat="50.2373512" min-lon="5.6106543" max-lat="52.5555995" max-lon="9.5899959"/>
+    <country-code>DE</country-code>
+    <!-- Datenlizenz Deutschland - Zero 2.0 (per GetCapabilities): no attribution required -->
+    <attribution-text mandatory="false">Geobasis NRW, dl-de/zero-2-0</attribution-text>
+    <attribution-url>https://www.govdata.de/dl-de/zero-2-0</attribution-url>
+  </entry>
+</imagery>
