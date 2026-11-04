@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: josm-wfs-layers contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+# Publishes a release with the plugin jar for every pushed version tag (v1.0.0 -> Plugin-Version
+# 1.0.0). JOSM's plugin list picks up the jar via
+# https://github.com/<owner>/<repo>/releases/latest/download/wfslayers.jar (see the README).
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14.6"
+
+      - name: Build and test
+        run: |
+          gradle build --stacktrace \
+            -Pversion="${GITHUB_REF_NAME#v}" \
+            -PpluginWebsite="${{ github.server_url }}/${{ github.repository }}"
+
+      - name: Create the release with the plugin jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" build/dist/wfslayers.jar --title "$GITHUB_REF_NAME" --generate-notes

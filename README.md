@@ -120,6 +120,17 @@ With Gradle 8 (see above):
 - `gradle runJosm` starts a separate JOSM with the freshly built plugin enabled. It uses temporary
   preferences under `build/.josm/`, so your own JOSM profile isn't touched.
 
+## Releasing
+
+Push a version tag, e.g. `git tag v1.0.0 && git push origin v1.0.0`. The release workflow builds
+the plugin with `Plugin-Version: 1.0.0`, runs the tests and publishes a GitHub release with
+`wfslayers.jar` attached. JOSM's plugin list picks up the latest release through this line on
+[PluginsSource](https://josm.openstreetmap.de/wiki/PluginsSource):
+
+```
+* https://github.com/<owner>/josm-wfs-layers/releases/latest/download/wfslayers.jar
+```
+
 ## Translations
 
 User-facing texts go through JOSM's `tr()`, and translations live in `src/main/po/` as gettext

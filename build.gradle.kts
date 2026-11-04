@@ -12,6 +12,8 @@
 // JAVA_HOME at an older JDK first, e.g.:
 //   export JAVA_HOME=/opt/homebrew/opt/openjdk@17
 
+import java.net.URI
+
 plugins {
     java
     `java-library`
@@ -44,6 +46,12 @@ josm {
         // Everything the plugin sets up also works in an already running JOSM (map-dependent parts
         // attach via mapFrameInitialized, which core fires right away for an open map).
         canLoadAtRuntime = true
+        // Compiled for Java 17 (see the toolchain above), while JOSM itself still runs on Java 11.
+        minJavaVersion = 17
+        author = "josm-wfs-layers contributors"
+        iconPath = "images/mapmode/snaptoreference.svg"
+        // The release workflow passes the repository's URL (-PpluginWebsite=...).
+        findProperty("pluginWebsite")?.let { website = URI(it.toString()).toURL() }
     }
 }
 
