@@ -8,6 +8,11 @@ off or with outdated shapes. This JOSM plugin loads the reference data as a sepa
 next to your OSM data. You then reshape an existing OSM way onto the reference geometry with one
 click. You don't have to redraw it, so the way keeps its id, tags and history.
 
+<p>
+  <img src="docs/snap-offset-building.gif" width="400" alt="Snapping a slightly offset building onto its reference outline">
+  <img src="docs/snap-rough-building.gif" width="400" alt="Snapping a roughly drawn building onto a larger, rotated reference outline">
+</p>
+
 ## Features
 
 - **WFS layer:** loads features from a WFS 2.0 server (GML 3.2) into a locked layer,

@@ -6,6 +6,7 @@
 version = 1
 
 [[annotations]]
-path = ["README.md", ".gitignore", "src/main/resources/images/mapmode/snaptoreference.svg"]
+path = ["README.md", ".gitignore", "src/main/resources/images/mapmode/snaptoreference.svg",
+        "docs/*.gif"]
 SPDX-FileCopyrightText = "josm-wfs-layers contributors"
 SPDX-License-Identifier = "GPL-2.0-or-later"
